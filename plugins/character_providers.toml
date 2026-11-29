@@ -1,0 +1,6 @@
+repository = "https://github.com/crux-03/lorealm-plugin-character-providers"
+
+[[versions]]
+version = "0.1.1"
+url = "https://github.com/crux-03/lorealm-plugin-character-providers/releases/download/v0.1.1/character_providers-0.1.1.zip"
+sha256 = "f308c5b681e718ba0ad8c1d4fd42c9c6ba062acd033bdbb31106b30fe2a5974f"
