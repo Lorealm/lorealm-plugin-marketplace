@@ -114,7 +114,7 @@ pub mod tests {
             description = "Says hello."
             author = "Jane"
             version = "{version}"
-            api = "0.1.0"
+            api = "0.2.0"
             {extra}
             "#
         )

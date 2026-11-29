@@ -58,7 +58,7 @@ The `Check plugins` workflow runs on every pull request that touches `plugins/`,
 - it holds the built backend, as a WebAssembly component, and every frontend entry its manifest names, so a server installs it without building anything;
 - every version already listed is left exactly as it was.
 
-The run's summary then shows, for each version added, what it asks for: its permissions, the hosts it may send requests to, where it appears in the client, and what it gains over the version before it.
+The run's summary then shows, for each version added, what it asks for: its permissions, the hosts it may send requests to, the hosts it imports from, where it appears in the client, and what it gains over the version before it.
 
 A second workflow, `Flag changes to what's listed`, comments on any pull request that does more than add: one that removes a plugin, or removes or alters a version that's already listed, such as swapping an earlier version's hash while adding a new one. Its check fails too, and the comment is updated once the pull request only adds again.
 
@@ -79,7 +79,7 @@ On every push to `main`, the `Publish the index` workflow builds `index.json` an
       "versions": [
         {
           "version": "0.2.0",
-          "api": "0.1.0",
+          "api": "0.2.0",
           "url": "https://github.com/jane/word-count/releases/download/v0.2.0/word_count-0.2.0.zip",
           "sha256": "6035cd…",
           "name": "Word Count",
@@ -88,6 +88,7 @@ On every push to `main`, the `Publish the index` workflow builds `index.json` an
           "tags": [],
           "permissions": ["chat:read"],
           "hosts": [],
+          "import_hosts": ["chub.ai"],
           "slots": [{ "slot": "message", "title": "Word Count", "unsafe": false }],
           "requires": {},
           "recommends": [],

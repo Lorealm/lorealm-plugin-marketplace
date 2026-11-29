@@ -80,6 +80,7 @@ fn version(pinned: &Pinned, release: &Release) -> Value {
         "tags": plugin.tags,
         "permissions": plugin.permissions,
         "hosts": manifest.network.hosts,
+        "import_hosts": manifest.provides.import_hosts,
         "slots": slots,
         "requires": manifest.compatibility.requires,
         "recommends": manifest.compatibility.recommends,

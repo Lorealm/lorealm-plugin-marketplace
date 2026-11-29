@@ -370,9 +370,9 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "lorealm_plugin_manifest"
-version = "0.1.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5c7525ee4b0b9b472d59c8923db50384e0ac97297cdce202a1ef610f8a5f44f0"
+checksum = "02911ae26b311d6cd75a618155bb67d8762b0a56486c5957b772f01ff7a874db"
 dependencies = [
  "semver",
  "serde",
