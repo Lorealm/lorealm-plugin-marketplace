@@ -9,7 +9,7 @@ description = "Checks the plugins listed here and builds the index Lorealm reads
 [dependencies]
 anyhow = "1.0.104"
 clap = { version = "4.6.7", features = ["derive"] }
-lorealm_plugin_manifest = "0.1.0"
+lorealm_plugin_manifest = "0.3.0"
 semver = { version = "1.0.28", features = ["serde"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"

@@ -118,6 +118,10 @@ fn section(
         code(&manifest.network.hosts)
     ));
     out.push_str(&format!(
+        "- **Import hosts:** {}\n",
+        code(&manifest.provides.import_hosts)
+    ));
+    out.push_str(&format!(
         "- **Frontend slots:** {}\n",
         if slots.is_empty() {
             "none".into()
@@ -139,9 +143,10 @@ fn section(
             };
             let permissions = gained(&plugin.permissions, &old.plugin.permissions);
             let hosts = gained(&manifest.network.hosts, &old.network.hosts);
-            if permissions.is_empty() && hosts.is_empty() {
+            let import_hosts = gained(&manifest.provides.import_hosts, &old.provides.import_hosts);
+            if permissions.is_empty() && hosts.is_empty() && import_hosts.is_empty() {
                 out.push_str(&format!(
-                    "It can reach nothing version {version} couldn't.\n"
+                    "It can reach nothing version {version} couldn't, and imports from no new hosts.\n"
                 ));
             } else {
                 out.push_str(&format!("**Since {version}, it gains:**\n\n"));
@@ -151,8 +156,44 @@ fn section(
                 if !hosts.is_empty() {
                     out.push_str(&format!("- the network hosts {}\n", code(&hosts)));
                 }
+                if !import_hosts.is_empty() {
+                    out.push_str(&format!("- the import hosts {}\n", code(&import_hosts)));
+                }
             }
         }
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::release::tests::hello;
+
+    fn release(version: &str, extra: &str) -> (Pinned, Release) {
+        let (pinned, bytes) = hello(version, extra);
+        let release = inspect("hello", &pinned, &bytes).unwrap();
+        (pinned, release)
+    }
+
+    #[test]
+    fn import_hosts_are_reported_and_so_are_new_ones() {
+        let (_, old) = release("0.1.0", "[provides]\nimport_hosts = [\"chub.ai\"]");
+        let (pinned, new) = release(
+            "0.2.0",
+            "[provides]\nimport_hosts = [\"chub.ai\", \"botbooru.com\"]",
+        );
+        let version = old.manifest.plugin.version.clone();
+
+        let report = section("hello", &pinned, &new, Some((&version, old)));
+
+        assert!(
+            report.contains("**Import hosts:** `chub.ai`, `botbooru.com`"),
+            "{report}"
+        );
+        assert!(
+            report.contains("- the import hosts `botbooru.com`\n"),
+            "{report}"
+        );
+    }
 }

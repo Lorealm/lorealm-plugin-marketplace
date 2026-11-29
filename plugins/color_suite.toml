@@ -1,6 +1,11 @@
 repository = "https://github.com/crux-03/lorealm-plugin-color-suite"
 
 [[versions]]
+version = "0.2.0"
+url = "https://github.com/crux-03/lorealm-plugin-color-suite/releases/download/v0.2.0/color_suite-0.2.0.zip"
+sha256 = "1115b54df69b318de2b641bbfccdf5cfebff3d82fd54537119f9b5bf7664970a"
+
+[[versions]]
 version = "0.1.0"
 url = "https://github.com/crux-03/lorealm-plugin-color-suite/releases/download/v0.1.0/color_suite-0.1.0.zip"
 sha256 = "8461fd7989c98eeb00433aa3f2357d5b02dcb24cdf0d5943da14ef7da5c7a77f"
