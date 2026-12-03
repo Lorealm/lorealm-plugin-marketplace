@@ -1,6 +1,11 @@
 repository = "https://github.com/crux-03/lorealm-plugin-hypebot"
 
 [[versions]]
+version = "0.2.1"
+url = "https://github.com/crux-03/lorealm-plugin-hypebot/releases/download/v0.2.1/hypebot-0.2.1.zip"
+sha256 = "91e7c785b4228d6cdc06fd4c18310e0e4cad2331fe9d614f68b6833e3bd6a63b"
+
+[[versions]]
 version = "0.2.0"
 url = "https://github.com/crux-03/lorealm-plugin-hypebot/releases/download/v0.2.0/hypebot-0.2.0.zip"
 sha256 = "4f226f0ee03696b3cc6e522fb7c6ac3f380a1eb5f47b1acfd33f0589dfae38f1"
